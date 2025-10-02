@@ -122,7 +122,7 @@ export function TokenLaunchpad() {
         await wallet.sendTransaction(transaction2, connection);
 
         const transaction3 = new Transaction().add(
-            createMintToInstruction(mintKeypair.publicKey, associatedToken, wallet.publicKey,10000000000, [], TOKEN_2022_PROGRAM_ID)
+            createMintToInstruction(mintKeypair.publicKey, associatedToken, wallet.publicKey,1000000000*document.getElementById("sup").value, [], TOKEN_2022_PROGRAM_ID)
         );
 
         await wallet.sendTransaction(transaction3, connection);
@@ -130,18 +130,28 @@ export function TokenLaunchpad() {
         console.log("Minted!")
     }
 
-    return  <div style={{
-        height: '100vh',
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        flexDirection: 'column'
-    }}>
-        <h1>Solana Token Launchpad</h1>
-        <input id="name" className='inputText' type='text' placeholder='Name'></input> <br />
-        <input id="smb" className='inputText' type='text' placeholder='Symbol'></input> <br />
-        <input id="img" className='inputText' type='text' placeholder='Image URL'></input> <br />
-        <input id="sup" className='inputText' type='text' placeholder='Initial Supply'></input> <br />
-        <button onClick={createToken} className='btn'>Create a token</button>
+    return  <div className="h-screen w-full">
+        
+        <div className="w-full h-screen absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(124,58,237,0.25),transparent_70%)]"></div>
+        <div className="w-full h-screen absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom_left,rgba(37,99,235,0.25),transparent_70%)]"></div>
+
+        <div className="bg-white/10 backdrop-blur-xl border border-white/20 
+        rounded-2xl shadow-2xl p-8 max-w-md w-full">
+        <h1 className="text-2xl font-extrabold text-white mb-2 text-center">Solana Token Launchpad</h1><br/>
+        <input id="name" className='inputText w-full px-4 py-3 rounded-xl bg-white/5 text-white 
+                border border-gray-600 focus:border-purple-500 
+                focus:ring-2 focus:ring-purple-500 outline-none transition' type='text' placeholder='Name'></input> <br />
+        <input id="smb" className='inputText w-full px-4 py-3 rounded-xl bg-white/5 text-white 
+                border border-gray-600 focus:border-purple-500 
+                focus:ring-2 focus:ring-purple-500 outline-none transition' type='text' placeholder='Symbol'></input> <br />
+        
+        <input id="sup" className='inputText w-full px-4 py-3 rounded-xl bg-white/5 text-white 
+                border border-gray-600 focus:border-purple-500 
+                focus:ring-2 focus:ring-purple-500 outline-none transition' type='text' placeholder='Initial Supply'></input> <br />
+        <button className="mt-6 w-full py-3 rounded-xl font-bold text-white 
+            bg-gradient-to-r from-purple-600 to-blue-600 
+            hover:scale-[1.02] active:scale-[0.98] transition transform shadow-lg" onClick={createToken}>Create a token</button>
     </div>
+    </div>
+    
 }
