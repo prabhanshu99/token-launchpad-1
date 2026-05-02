@@ -1,16 +1,6 @@
-@import "tailwindcss";
-#root {
+/* App.css */
+
+.container {
+  max-width: 1200px;
   margin: 0 auto;
-  text-align: center;
-}
-
-.inputText {
-  padding-top: 20px;
-  padding-bottom: 20px;
-  padding-left: 10px;
-  width: 300px;
-}
-
-.btn {
-  padding: 20px;
 }
